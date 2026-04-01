@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@800;900&family=Lora:ital,wght@0,500;1,500&family=Bebas+Neue&family=Spectral:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-main: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --accent: #4f46e5;
+        --accent-hover: #4338ca;
+        --border: #e2e8f0;
+        --input-bg: #f1f5f9;
+      }
+
+      [data-theme="dark"] {
+        --bg-main: #0f172a;
+        --card-bg: #1e293b;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --accent: #6366f1;
+        --accent-hover: #818cf8;
+        --border: #334155;
+        --input-bg: #0f172a;
+      }
+
+      [data-theme="midnight"] {
+        --bg-main: #020617;
+        --card-bg: #0f172a;
+        --text-main: #f1f5f9;
+        --text-muted: #64748b;
+        --accent: #8b5cf6;
+        --accent-hover: #a78bfa;
+        --border: #1e293b;
+        --input-bg: #020617;
+      }
+
+      /* Artistic Themes */
+      [data-theme="dawn"] {
+        --bg-main: #2e1065;
+        --bg-gradient: linear-gradient(to bottom, #2e1065, #701a75, #be185d);
+        --card-bg: rgba(46, 16, 101, 0.6);
+        --text-main: #fdf2f8;
+        --text-muted: #f9a8d4;
+        --accent: #f472b6;
+        --accent-hover: #fb7185;
+        --border: rgba(244, 114, 182, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.2);
+        --mountain-color: #1e1b4b;
+        --celestial-color: #fecdd3;
+      }
+
+      [data-theme="day"] {
+        --bg-main: #0ea5e9;
+        --bg-gradient: linear-gradient(to bottom, #0ea5e9, #38bdf8, #bae6fd);
+        --card-bg: rgba(255, 255, 255, 0.7);
+        --text-main: #0c4a6e;
+        --text-muted: #0369a1;
+        --accent: #0284c7;
+        --accent-hover: #0369a1;
+        --border: rgba(2, 132, 199, 0.1);
+        --input-bg: rgba(255, 255, 255, 0.4);
+        --mountain-color: #075985;
+        --celestial-color: #fef08a;
+      }
+
+      [data-theme="dusk"] {
+        --bg-main: #7c2d12;
+        --bg-gradient: linear-gradient(to bottom, #431407, #7c2d12, #9a3412, #ea580c);
+        --card-bg: rgba(67, 20, 7, 0.6);
+        --text-main: #fff7ed;
+        --text-muted: #fdba74;
+        --accent: #f97316;
+        --accent-hover: #fb923c;
+        --border: rgba(249, 115, 22, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.2);
+        --mountain-color: #431407;
+        --celestial-color: #fdba74;
+      }
+
+      [data-theme="night"] {
+        --bg-main: #020617;
+        --bg-gradient: linear-gradient(to bottom, #020617, #0f172a, #1e1b4b);
+        --card-bg: rgba(15, 23, 42, 0.6);
+        --text-main: #f1f5f9;
+        --text-muted: #64748b;
+        --accent: #6366f1;
+        --accent-hover: #818cf8;
+        --border: rgba(99, 102, 241, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.3);
+        --mountain-color: #020617;
+        --celestial-color: #f1f5f9;
+      }
+
+      [data-theme="forest"] {
+        --bg-main: #064e3b;
+        --bg-gradient: linear-gradient(to bottom, #064e3b, #065f46, #059669);
+        --card-bg: rgba(6, 78, 59, 0.6);
+        --text-main: #ecfdf5;
+        --text-muted: #a7f3d0;
+        --accent: #10b981;
+        --accent-hover: #34d399;
+        --border: rgba(16, 185, 129, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.2);
+        --landscape-color: #022c22;
+        --celestial-color: #fef3c7;
+      }
+
+      [data-theme="ocean"] {
+        --bg-main: #0c4a6e;
+        --bg-gradient: linear-gradient(to bottom, #0c4a6e, #0369a1, #0ea5e9);
+        --card-bg: rgba(12, 74, 110, 0.6);
+        --text-main: #f0f9ff;
+        --text-muted: #bae6fd;
+        --accent: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --border: rgba(56, 189, 248, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.2);
+        --landscape-color: #082f49;
+        --celestial-color: #e0f2fe;
+      }
+
+      [data-theme="city"] {
+        --bg-main: #1e1b4b;
+        --bg-gradient: linear-gradient(to bottom, #1e1b4b, #312e81, #4338ca);
+        --card-bg: rgba(30, 27, 75, 0.6);
+        --text-main: #eef2ff;
+        --text-muted: #c7d2fe;
+        --accent: #818cf8;
+        --accent-hover: #a5b4fc;
+        --border: rgba(129, 140, 248, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.3);
+        --landscape-color: #0f172a;
+        --celestial-color: #f5f3ff;
+      }
+
+      [data-theme="farm"] {
+        --bg-main: #451a03;
+        --bg-gradient: linear-gradient(to bottom, #451a03, #78350f, #92400e, #d97706);
+        --card-bg: rgba(69, 26, 3, 0.6);
+        --text-main: #fffbeb;
+        --text-muted: #fde68a;
+        --accent: #f59e0b;
+        --accent-hover: #fbbf24;
+        --border: rgba(245, 158, 11, 0.2);
+        --input-bg: rgba(0, 0, 0, 0.2);
+        --landscape-color: #451a03;
+        --celestial-color: #fef3c7;
+        --accent-secondary: #991b1b;
+      }
+
+      /* Landscape Background Styles */
+      .landscape-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: var(--bg-gradient);
+        overflow: hidden;
+        transition: background 1s ease;
+      }
+
+      .mountain, .mountain-back, .forest-trees, .ocean-waves, .city-skyline, .farm-ground {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        transition: all 1s ease;
+      }
+
+      .mountain {
+        height: 45%;
+        background: var(--mountain-color, var(--landscape-color));
+        clip-path: polygon(0% 100%, 15% 40%, 30% 75%, 45% 25%, 65% 60%, 85% 35%, 100% 100%);
+        opacity: 0.6;
+      }
+
+      .mountain-back {
+        height: 55%;
+        background: var(--mountain-color, var(--landscape-color));
+        clip-path: polygon(0% 100%, 25% 30%, 50% 65%, 75% 20%, 100% 100%);
+        opacity: 0.3;
+      }
+
+      .forest-trees {
+        height: 40%;
+        background: var(--landscape-color);
+        clip-path: polygon(
+          0% 100%, 5% 60%, 10% 80%, 15% 40%, 20% 70%, 25% 30%, 30% 65%, 35% 45%, 40% 75%, 45% 20%, 
+          50% 60%, 55% 35%, 60% 70%, 65% 25%, 70% 65%, 75% 40%, 80% 80%, 85% 30%, 90% 70%, 95% 50%, 100% 100%
+        );
+        opacity: 0.7;
+      }
+
+      .ocean-waves {
+        height: 35%;
+        background: var(--landscape-color);
+        clip-path: polygon(
+          0% 100%, 0% 70%, 10% 65%, 20% 75%, 30% 60%, 40% 70%, 50% 55%, 60% 75%, 70% 60%, 80% 70%, 90% 65%, 100% 70%, 100% 100%
+        );
+        opacity: 0.6;
+        animation: wave-motion 10s ease-in-out infinite alternate;
+      }
+
+      @keyframes wave-motion {
+        from { transform: translateX(-2%); }
+        to { transform: translateX(2%); }
+      }
+
+      .city-skyline {
+        height: 50%;
+        background: var(--landscape-color);
+        clip-path: polygon(
+          0% 100%, 0% 60%, 5% 60%, 5% 40%, 10% 40%, 10% 70%, 15% 70%, 15% 30%, 25% 30%, 25% 65%, 
+          30% 65%, 30% 20%, 40% 20%, 40% 75%, 45% 75%, 45% 35%, 55% 35%, 55% 60%, 60% 60%, 60% 15%, 
+          70% 15%, 70% 70%, 75% 70%, 75% 45%, 85% 45%, 85% 65%, 90% 65%, 90% 30%, 100% 30%, 100% 100%
+        );
+        opacity: 0.8;
+      }
+
+      .farm-ground {
+        height: 30%;
+        background: var(--landscape-color);
+        clip-path: polygon(0% 100%, 0% 60%, 20% 55%, 40% 65%, 60% 50%, 80% 60%, 100% 55%, 100% 100%);
+        opacity: 0.9;
+      }
+
+      /* Detailed Elements */
+      .windmill {
+        position: absolute;
+        bottom: 25%;
+        left: 15%;
+        width: 40px;
+        height: 80px;
+        background: #78350f;
+        clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+      }
+      .windmill-blades {
+        position: absolute;
+        bottom: 85px;
+        left: 15px;
+        width: 100px;
+        height: 100px;
+        border: 2px solid #92400e;
+        animation: spin-slow 10s linear infinite;
+      }
+      .windmill-blades::before, .windmill-blades::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #92400e;
+      }
+      .windmill-blades::after { transform: rotate(90deg); }
+
+      .animal-silhouette {
+        position: absolute;
+        bottom: 28%;
+        left: 45%;
+        width: 30px;
+        height: 20px;
+        background: var(--landscape-color);
+        clip-path: polygon(0% 20%, 20% 0%, 40% 20%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%);
+        opacity: 0.8;
+      }
+      [data-theme="forest"] .animal-silhouette {
+        clip-path: polygon(10% 100%, 20% 40%, 30% 100%, 40% 40%, 50% 100%, 60% 40%, 70% 100%, 80% 40%, 90% 100%, 100% 40%, 100% 0%, 0% 0%);
+        width: 40px;
+        height: 50px;
+        bottom: 35%;
+        transform: scaleY(-1);
+      }
+
+      .bird {
+        position: absolute;
+        width: 15px;
+        height: 8px;
+        border-top: 2px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        animation: bird-fly 15s linear infinite;
+      }
+      @keyframes bird-fly {
+        from { transform: translate(-100px, 0); }
+        to { transform: translate(120vw, -50px); }
+      }
+
+      .leaf {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(255,255,255,0.2);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        animation: leaf-fall 10s linear infinite;
+      }
+      @keyframes leaf-fall {
+        0% { transform: translate(0, -100px) rotate(0deg); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: translate(100px, 100vh) rotate(360deg); opacity: 0; }
+      }
+
+      .boat {
+        position: absolute;
+        bottom: 20%;
+        left: 30%;
+        width: 40px;
+        height: 15px;
+        background: var(--landscape-color);
+        clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+        opacity: 0.8;
+      }
+
+      .celestial {
+        position: absolute;
+        top: 15%;
+        left: 70%;
+        width: 80px;
+        height: 80px;
+        background: var(--celestial-color);
+        border-radius: 50%;
+        box-shadow: 0 0 60px var(--celestial-color);
+        transition: all 1s ease;
+      }
+
+      .sun-rays {
+        position: absolute;
+        top: 15%;
+        left: 70%;
+        width: 80px;
+        height: 80px;
+        animation: spin-slow 20s linear infinite;
+        display: none;
+      }
+      [data-theme="day"] .sun-rays, [data-theme="farm"] .sun-rays { display: block; }
+      .sun-rays::before, .sun-rays::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -20%;
+        width: 140%;
+        height: 2px;
+        background: radial-gradient(circle, var(--celestial-color), transparent);
+      }
+      .sun-rays::after { transform: rotate(90deg); }
+
+      .cloud {
+        position: absolute;
+        background: rgba(255,255,255,0.3);
+        border-radius: 50px;
+        filter: blur(10px);
+        animation: cloud-drift 30s linear infinite;
+      }
+      @keyframes cloud-drift {
+        from { transform: translateX(-200px); }
+        to { transform: translateX(120vw); }
+      }
+
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 3s ease-in-out infinite alternate;
+      }
+      @keyframes twinkle {
+        from { opacity: 0.2; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1.2); }
+      }
+
+      .water-reflection {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 25%;
+        background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+        backdrop-blur: 2px;
+      }
+
+      .landscape-bg {
+        display: none;
+      }
+      [data-theme="dawn"] .landscape-bg,
+      [data-theme="day"] .landscape-bg,
+      [data-theme="dusk"] .landscape-bg,
+      [data-theme="night"] .landscape-bg,
+      [data-theme="forest"] .landscape-bg,
+      [data-theme="ocean"] .landscape-bg,
+      [data-theme="city"] .landscape-bg,
+      [data-theme="farm"] .landscape-bg {
+        display: block;
+      }
+
+      /* Specific element visibility */
+      .mountain, .mountain-back { display: none; }
+      [data-theme="dawn"] .mountain, [data-theme="dawn"] .mountain-back,
+      [data-theme="day"] .mountain, [data-theme="day"] .mountain-back,
+      [data-theme="dusk"] .mountain, [data-theme="dusk"] .mountain-back,
+      [data-theme="night"] .mountain, [data-theme="night"] .mountain-back { display: block; }
+
+      .forest-trees { display: none; }
+      [data-theme="forest"] .forest-trees { display: block; }
+
+      .ocean-waves { display: none; }
+      [data-theme="ocean"] .ocean-waves { display: block; }
+
+      .city-skyline { display: none; }
+      [data-theme="city"] .city-skyline { display: block; }
+
+      .farm-ground, .windmill, .windmill-blades { display: none; }
+      [data-theme="farm"] .farm-ground, [data-theme="farm"] .windmill, [data-theme="farm"] .windmill-blades { display: block; }
+
+      .bird { display: none; }
+      [data-theme="day"] .bird, [data-theme="ocean"] .bird, [data-theme="farm"] .bird { display: block; }
+
+      .leaf { display: none; }
+      [data-theme="forest"] .leaf, [data-theme="dusk"] .leaf { display: block; }
+
+      .boat { display: none; }
+      [data-theme="ocean"] .boat, [data-theme="dawn"] .boat, [data-theme="night"] .boat { display: block; }
+
+      .animal-silhouette { display: none; }
+      [data-theme="forest"] .animal-silhouette, [data-theme="farm"] .animal-silhouette { display: block; }
+
+      .cloud { display: none; }
+      [data-theme="day"] .cloud, [data-theme="farm"] .cloud, [data-theme="ocean"] .cloud { display: block; }
+
+      .star { display: none; }
+      [data-theme="night"] .star, [data-theme="midnight"] .star { display: block; }
+
+      /* Glassmorphism for Artistic Themes */
+      [data-theme="dawn"] .bg-\[var\(--card-bg\)\],
+      [data-theme="day"] .bg-\[var\(--card-bg\)\],
+      [data-theme="dusk"] .bg-\[var\(--card-bg\)\],
+      [data-theme="night"] .bg-\[var\(--card-bg\)\],
+      [data-theme="forest"] .bg-\[var\(--card-bg\)\],
+      [data-theme="ocean"] .bg-\[var\(--card-bg\)\],
+      [data-theme="city"] .bg-\[var\(--card-bg\)\],
+      [data-theme="farm"] .bg-\[var\(--card-bg\)\],
+      [data-theme="dawn"] aside,
+      [data-theme="day"] aside,
+      [data-theme="dusk"] aside,
+      [data-theme="night"] aside,
+      [data-theme="forest"] aside,
+      [data-theme="ocean"] aside,
+      [data-theme="city"] aside,
+      [data-theme="farm"] aside,
+      [data-theme="dawn"] header,
+      [data-theme="day"] header,
+      [data-theme="dusk"] header,
+      [data-theme="night"] header,
+      [data-theme="forest"] header,
+      [data-theme="ocean"] header,
+      [data-theme="city"] header,
+      [data-theme="farm"] header {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      /* Global font application with higher specificity */
+      html[data-font="inter"], html[data-font="inter"] body { font-family: 'Inter', sans-serif !important; }
+      html[data-font="serif"], html[data-font="serif"] body { font-family: 'Playfair Display', serif !important; }
+      html[data-font="mono"], html[data-font="mono"] body { font-family: 'JetBrains Mono', monospace !important; }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .slidebar-transition {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin-slow {
+        animation: spin-slow 8s linear infinite;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
